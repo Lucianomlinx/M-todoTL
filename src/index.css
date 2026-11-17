@@ -224,19 +224,6 @@
     bottom: -1px;
   }
 
-  /* Feixe diagonal luminoso ciano (como no canto direito da referência) */
-  .cyan-streak {
-    background: linear-gradient(
-      135deg,
-      transparent 0%,
-      rgba(18, 181, 245, 0.65) 45%,
-      #e0f7ff 50%,
-      rgba(18, 181, 245, 0.65) 55%,
-      transparent 100%
-    );
-    filter: blur(0.5px) drop-shadow(0 0 14px rgba(18, 181, 245, 0.85));
-  }
-
   /* Card com foco de luz azul/ciano que acompanha o cursor */
   .spotlight-card {
     position: relative;

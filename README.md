@@ -10,11 +10,7 @@ metadados para SEO e pronto para implantação na **Vercel** ou **Cloudflare Pag
 
 ## 1. Configurar os canais de contato
 
-Nenhum número de telefone ou perfil foi inventado. Configure os canais reais por variáveis de ambiente:
-
-```bash
-cp .env.example .env
-```
+Nenhum número de telefone ou perfil foi inventado. Crie um arquivo `.env` local (ele é ignorado pelo Git) e configure os canais reais:
 
 ```env
 VITE_WHATSAPP_NUMBER=5581999999999        # somente dígitos: DDI + DDD + número
@@ -31,27 +27,19 @@ Na Vercel / Cloudflare Pages, cadastre as mesmas variáveis no painel do projeto
 
 ## 2. Adicionar as fotografias reais
 
-Coloque os arquivos em `public/images/`:
+As seções Hero e Sobre usam atualmente o mesmo arquivo:
 
-| Arquivo                    | Uso                              | Recomendação                  |
-| -------------------------- | -------------------------------- | ----------------------------- |
-| `arthur-lopes-hero.jpg`    | Fotografia principal (hero)      | Retrato 4:5, ≥ 1200 × 1500 px |
-| `arthur-lopes-sobre.jpg`   | Seção "Quem sou eu?"             | Retrato 3:4, ≥ 1200 × 1600 px |
+| Arquivo | Uso |
+| --- | --- |
+| `public/images/fotoarthur.jpeg` | Hero e seção "Quem sou eu?" |
 
-Enquanto os arquivos não existirem, o site exibe um quadro reservado elegante com o monograma "AL".
+O caminho é configurado em `src/config/site.ts`. Se a imagem não carregar, o quadro exibe o monograma "AL".
 
-### Fotografias dos imóveis (seção Resultados)
+### Imagens da seção Resultados
 
-Coloque os arquivos em `public/images/resultados/`:
-
-| Arquivo              | Onde aparece                                            |
-| -------------------- | ------------------------------------------------------- |
-| `imovel-01.jpg` … `imovel-04.jpg` | Galeria "Imóveis em gestão" (aparece sozinha) |
-| `antes.jpg` + `depois.jpg`        | Comparador interativo Antes & Depois (par real)  |
-
-A galeria e o comparador detectam os arquivos automaticamente e mostram apenas o que
-existir — sem imagens quebradas. Sem arquivos, a galeria fica oculta e o comparador
-usa a arte padrão (mesma foto com tratamento "antes/depois").
+- `public/images/resultados/antes.jpg` e `depois.jpg`: comparador interativo Antes & Depois.
+- `public/images/resultados/imoveis-administrados.png`: painel de imóveis administrados.
+- `public/images/resultados/anuncio-profissional.jpg`: exemplo de anúncio profissional.
 
 ### Pacotes e preços
 
@@ -60,14 +48,10 @@ usa a arte padrão (mesma foto com tratamento "antes/depois").
 
 ## 3. Publicar resultados reais
 
-A seção **Resultados** está preparada para conteúdo real e não exibe dados fictícios.
-Edite `src/content/results.ts` e preencha os arrays:
+A seção **Resultados** lê avaliações, indicadores e anúncios de `src/content/results.ts`:
 
 ```ts
 export const results = {
-  properties: [
-    { name: "Casa Carneiros", location: "Praia dos Carneiros", image: "/images/resultados/casa-01.jpg" },
-  ],
   reviews: [
     { quote: "Texto real da avaliação.", author: "Nome do hóspede", source: "Airbnb", rating: 5 },
   ],
@@ -76,7 +60,7 @@ export const results = {
 };
 ```
 
-Assim que houver conteúdo, galerias, avaliações e indicadores são renderizados automaticamente.
+O comparador e o painel de imóveis são renderizados diretamente pelo componente `BeforeAfter`.
 
 ## 4. Desenvolvimento e build
 
@@ -97,10 +81,9 @@ src/
 │   ├── Navbar.tsx         # navegação + menu móvel
 │   ├── Hero.tsx           # apresentação principal
 │   ├── About.tsx          # Quem sou eu?
-│   ├── Method.tsx         # Meu diferencial + pilares + 2 metodologias (Reservas Diretas / Airbnb)
+│   ├── Method.tsx         # Duas metodologias (Reservas Diretas / Airbnb)
 │   ├── Services.tsx       # 4 cards de serviços
-│   ├── Results.tsx        # Resultados (estrutura preparada)
-│   ├── PropertyGallery.tsx # Galeria "Imóveis em gestão" (detecta fotos reais)
+│   ├── Results.tsx        # Avaliações, anúncios e indicadores
 │   ├── BeforeAfter.tsx    # Comparador compacto Antes & Depois (arrastável; a revelação
 │   │                       #  reinicia toda vez que a seção entra na tela no scroll)
 │   ├── Skills.tsx         # Conhecimentos e qualificações
