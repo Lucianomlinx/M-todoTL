@@ -1,0 +1,19 @@
+FOTOGRAFIAS — ARTHUR LOPES
+==========================
+
+Coloque nesta pasta as fotografias reais, com os nomes abaixo.
+Enquanto os arquivos não existirem, o site exibe um quadro reservado
+com o monograma "AL" (nenhuma pessoa fictícia é mostrada).
+
+  arthur-lopes-hero.jpg    → Fotografia principal (primeira seção).
+                             Recomendado: retrato vertical 4:5, mínimo 1200 x 1500 px.
+
+  arthur-lopes-sobre.jpg   → Fotografia da seção "Quem sou eu?".
+                             Recomendado: retrato vertical 3:4, mínimo 1200 x 1600 px.
+
+  resultados/              → Imagens de anúncios e do comparador antes/depois
+                             (referenciadas em src/content/results.ts).
+
+Dicas:
+- Prefira JPG otimizado (qualidade 80–85) para carregamento rápido.
+- Os caminhos podem ser alterados em src/config/site.ts (photos).
