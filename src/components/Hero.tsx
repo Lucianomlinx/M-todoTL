@@ -126,7 +126,7 @@ export function Hero() {
             priority
             objectPosition="center 60%"
             caption={{ title: "Arthur Lopes", subtitle: "Gestão estratégica de imóveis" }}
-            className="lg:aspect-auto lg:h-[min(62svh,520px)]"
+            className="lg:aspect-auto lg:h-[min(78svh,680px)]"
           />
 
           {/* Selo de atuação — celular e tablet, abaixo da foto (não cobre o rosto) */}
