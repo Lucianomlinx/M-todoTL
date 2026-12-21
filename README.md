@@ -27,11 +27,12 @@ Na Vercel / Cloudflare Pages, cadastre as mesmas variáveis no painel do projeto
 
 ## 2. Adicionar as fotografias reais
 
-As seções Hero e Sobre usam atualmente o mesmo arquivo:
+As seções Hero e Sobre usam arquivos separados:
 
 | Arquivo | Uso |
 | --- | --- |
-| `public/images/fotoarthur.jpeg` | Hero e seção "Quem sou eu?" |
+| `public/images/arthur-lopes-hero.jpeg` | Hero |
+| `public/images/fotoarthur.jpeg` | seção "Quem sou eu?" |
 
 O caminho é configurado em `src/config/site.ts`. Se a imagem não carregar, o quadro exibe o monograma "AL".
 

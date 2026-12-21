@@ -124,6 +124,7 @@ export function Hero() {
             src={siteConfig.photos.hero}
             alt="Arthur Lopes, gestor estratégico de imóveis para aluguel por temporada"
             priority
+            objectPosition="center 60%"
             caption={{ title: "Arthur Lopes", subtitle: "Gestão estratégica de imóveis" }}
             className="lg:aspect-auto lg:h-[min(62svh,520px)]"
           />

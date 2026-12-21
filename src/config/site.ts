@@ -47,7 +47,7 @@ export const siteConfig = {
    * Enquanto não existirem, um espaço reservado elegante é exibido.
    */
   photos: {
-    hero: "/images/fotoarthur.jpeg",
+    hero: "/images/arthur-lopes-hero.jpeg",
     about: "/images/fotoarthur.jpeg",
   },
 } as const;

@@ -12,6 +12,7 @@ interface PhotoFrameProps {
   caption?: { title: string; subtitle?: string };
   /** Proporção do quadro */
   ratio?: "portrait" | "tall";
+  objectPosition?: string;
 }
 
 type Status = "loading" | "ready" | "missing";
@@ -20,7 +21,15 @@ type Status = "loading" | "ready" | "missing";
  * Quadro da fotografia profissional de Arthur Lopes.
  * Se o arquivo não existir, exibe um espaço reservado — nunca uma foto de outra pessoa.
  */
-export function PhotoFrame({ src, alt, priority = false, className, caption, ratio = "portrait" }: PhotoFrameProps) {
+export function PhotoFrame({
+  src,
+  alt,
+  priority = false,
+  className,
+  caption,
+  ratio = "portrait",
+  objectPosition = "center 18%",
+}: PhotoFrameProps) {
   const [status, setStatus] = useState<Status>("loading");
   const imgRef = useRef<HTMLImageElement | null>(null);
 
@@ -56,8 +65,9 @@ export function PhotoFrame({ src, alt, priority = false, className, caption, rat
           sizes="(min-width: 1024px) 34vw, 90vw"
           onLoad={() => setStatus("ready")}
           onError={() => setStatus("missing")}
+          style={{ objectPosition }}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover/photo:scale-[1.015]",
+            "absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/photo:scale-[1.015]",
             status === "ready" ? "opacity-100" : "opacity-0"
           )}
         />
